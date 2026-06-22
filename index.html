@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidirectional Rich Text Sync | EduChunks</title>
+    <meta name="description" content="Real-time bidirectional rich text formatting synchronization across isolated iframe contexts using the postMessage API.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="host-body">
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Bidirectional Rich Text Sync</h1>
+        <p>Real-time formatting &amp; text synchronization across isolated iframe contexts</p>
+    </header>
+
+    <!-- Editors -->
+    <main class="editors-container">
+
+        <!-- Editor A -->
+        <section class="editor-panel" aria-label="Editor A">
+            <div class="editor-label">
+                <span class="dot dot-a"></span>
+                Editor A
+            </div>
+            <div class="iframe-wrapper" id="wrapper-a">
+                <iframe id="frame-a" src="editor.html" title="Rich Text Editor A"></iframe>
+            </div>
+        </section>
+
+        <!-- Sync Indicator -->
+        <div class="sync-indicator-container">
+            <div class="sync-indicator" id="sync-indicator" title="Sync status">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+            </div>
+            <span class="sync-label">SYNC</span>
+        </div>
+
+        <!-- Editor B -->
+        <section class="editor-panel" aria-label="Editor B">
+            <div class="editor-label">
+                <span class="dot dot-b"></span>
+                Editor B
+            </div>
+            <div class="iframe-wrapper" id="wrapper-b">
+                <iframe id="frame-b" src="editor.html" title="Rich Text Editor B"></iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Action Log -->
+    <section class="action-log" aria-label="Sync action log">
+        <div class="log-header">
+            <div class="log-title">
+                <h2>Action Log</h2>
+                <span class="log-count-badge" id="log-count">0</span>
+            </div>
+            <button class="log-clear-btn" id="clear-log">Clear</button>
+        </div>
+        <div class="log-entries" id="log-entries">
+            <div class="log-empty" id="log-empty">Waiting for sync events…</div>
+        </div>
+    </section>
+
+    <script src="host.js"></script>
+
+</body>
+</html>
